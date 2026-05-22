@@ -1,0 +1,351 @@
+/* RESET & CORE STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #141414;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: #e5e5e5;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #ffffff;
+}
+
+/* NAVIGATION BAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 4%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: #E50914;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-grow: 1;
+  margin-left: 40px;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.profile-pic {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+/* HERO SECTION */
+.hero {
+  position: relative;
+  height: 85vh;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.8) 20%, rgba(0, 0, 0, 0.2) 60%), url('PHOTOS/HERO.jpeg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding-left: 4%;
+}
+
+.hero-content {
+  max-width: 600px;
+  z-index: 2;
+}
+
+.hero-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #aaaaaa;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4.5rem;
+  line-height: 1;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: #e5e5e5;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.hero-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-play {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.btn-info {
+  background-color: rgba(109, 109, 110, 0.7);
+  color: #ffffff;
+}
+
+.hero-buttons button:hover {
+  opacity: 0.75;
+}
+
+.hero-fade-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to top, #141414, transparent);
+  z-index: 1;
+}
+
+/* BROWSING ROWS & CARDS */
+.rows-container {
+  position: relative;
+  z-index: 2;
+  margin-top: -80px;
+  padding-bottom: 50px;
+}
+
+.row {
+  margin-bottom: 35px;
+  padding-left: 4%;
+}
+
+.row h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #e5e5e5;
+  margin-bottom: 12px;
+}
+
+.cards {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 15px 0;
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.cards::-webkit-scrollbar {
+  display: none; /* Hide scrollbar for Chrome/Safari */
+}
+
+.card {
+  min-width: 280px;
+  height: 160px;
+  background-color: #333333;
+  background-size: cover;
+  background-position: center;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Fallback solid backgrounds dynamically set or customized via CSS placeholders */
+.row:nth-child(1) .card { background-color: #2b1818; }
+.row:nth-child(2) .card { background-color: #1a241e; }
+.row:nth-child(3) .card { background-color: #1a1e29; }
+
+.card:hover {
+  transform: scale(1.08);
+  z-index: 5;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.6);
+}
+
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  border-radius: 0 0 4px 4px;
+}
+
+.card-overlay span {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* NETFLIX POPUP MODAL */
+.dim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85); /* Slightly darker for better contrast */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 20px; /* Gives padding around the box on smaller screens */
+  overflow-y: auto; /* Allows the entire overlay to scroll if needed */
+}
+
+/* Class toggle injected by JS */
+.dim.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.popup {
+  background-color: #181818;
+  width: 95%;
+  max-width: 650px;
+  max-height: 85vh; /* Restricts the popup from being taller than 85% of the screen */
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transform: translateY(40px);
+  transition: transform 0.3s ease;
+  
+  /* Creates an internal column layout */
+  display: flex;
+  flex-direction: column; 
+}
+
+.dim.active .popup {
+  transform: translateY(0);
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: #181818;
+  color: #ffffff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-img-container {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background-color: #222;
+}
+
+.popup-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.popup-img-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(to top, #181818, transparent);
+}
+
+.popup-content {
+  padding: 25px 30px 40px 30px;
+  overflow-y: auto; /* Adds a clean vertical scrollbar only when text is too long */
+  flex-grow: 1; /* Makes the text area expand nicely into the available space */
+}
+
+.popup-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: #ffffff;
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+}
+
+.popup-message {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #d2d2d2;
+}
+
+/* Styling for Dedicated Category Grid Views */
+.category-container {
+  padding: 60px 4% 40px 4%;
+  margin-top: 60px; /* Leave space below floating top navbar */
+  min-height: calc(100vh - 100px);
+}
+
+.category-grid {
+  display: grid;
+  /* Automatically columns based on page sizing so it scales across windows sizes */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  padding-top: 10px;
+}
+
+/* Ensure the cards inside the page layout maintain standard card appearance rules */
+.category-grid .card {
+  width: 100%;
+  height: 160px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s ease-in-out;
+}
+
+.category-grid .card:hover {
+  transform: scale(1.05);
+  z-index: 2;
+}

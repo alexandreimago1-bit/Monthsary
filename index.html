@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Andrea Alhian Berber</title>
+  
+  <!-- Fonts: Bebas Neue for Netflix titles, Inter for clean text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">For Andrea Alhian Berber</div>
+    <div class="nav-links">
+      <a href="iloveyour.html">I Love Your...</a>
+      <a href="thankyou.html">Thank You For...</a>
+      <a href="sorryfor.html">I'm Sorry For...</a>
+    </div>
+    <img class="profile-pic" src="PHOTOS/pfp.jpeg" alt="Profile">
+  </nav>
+
+  <!-- HERO / FEATURED SECTION -->
+  <header class="hero">
+    <div class="hero-content">
+      <p class="hero-label">💌 AN ORIGINAL LOVE STORY</p>
+      <h1 class="hero-title">Happy 14th Monthsary Baby!</h1>
+      <p class="hero-desc">Fourteen months through a scope. Here is everything I've been wanting to tell you.</p>
+      <div class="hero-buttons">
+        <button class="btn-play" onclick="openHeroModal()">▶ Open Message</button>
+        <button class="btn-info" onclick="openHeroModal()">ⓘ More Info</button>
+      </div>
+    </div>
+    <!-- Dark gradient fade at the bottom to transition into rows -->
+    <div class="hero-fade-bottom"></div>
+  </header>
+
+  <!-- CARDS ROWS PREVIEW -->
+  <main class="rows-container">
+    
+    <!-- Row 1: I'm Sorry For (5 Cards) -->
+    <div class="row">
+      <h2>I'm Sorry For...</h2>
+      <div class="cards">
+        <div class="card" onclick="openModal('sorry', 0)">
+          <div class="card-overlay"><span>Sorry #1</span></div>
+        </div>
+        <div class="card" onclick="openModal('sorry', 1)">
+          <div class="card-overlay"><span>Sorry #2</span></div>
+        </div>
+        <div class="card" onclick="openModal('sorry', 2)">
+          <div class="card-overlay"><span>Sorry #3</span></div>
+        </div>
+        <div class="card" onclick="openModal('sorry', 3)">
+          <div class="card-overlay"><span>Sorry #4</span></div>
+        </div>
+        <div class="card" onclick="openModal('sorry', 4)">
+          <div class="card-overlay"><span>Sorry #5</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Thank You For (8 Cards) -->
+    <div class="row">
+      <h2>Thank You For...</h2>
+      <div class="cards">
+        <div class="card" onclick="openModal('thankyou', 0)">
+          <div class="card-overlay"><span>Thank You #1</span></div>
+        </div>
+        <div class="card" onclick="openModal('thankyou', 1)">
+          <div class="card-overlay"><span>Thank You #2</span></div>
+        </div>
+        <div class="card" onclick="openModal('thankyou', 2)">
+          <div class="card-overlay"><span>Thank You #3</span></div>
+        </div>
+        <div class="card" onclick="openModal('thankyou', 3)">
+          <div class="card-overlay"><span>Thank You #4</span></div>
+        </div>
+        <div class="card" onclick="openModal('thankyou', 4)">
+          <div class="card-overlay"><span>Thank You #5</span></div>
+        </div>
+        <div class="card" onclick="openModal('thankyou', 5)">
+          <div class="card-overlay"><span>Thank You #6</span></div>
+        </div>
+        <div class="card" onclick="openModal('thankyou', 6)">
+          <div class="card-overlay"><span>Thank You #7</span></div>
+        </div>
+        <div class="card" onclick="openModal('thankyou', 7)">
+          <div class="card-overlay"><span>Thank You #8</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3: I Love Your (10 Cards) -->
+    <div class="row">
+      <h2>I Love Your...</h2>
+      <div class="cards">
+        <div class="card" onclick="openModal('iloveyour', 0)">
+          <div class="card-overlay"><span>Love #1</span></div>
+        </div>
+        <div class="card" onclick="openModal('iloveyour', 1)">
+          <div class="card-overlay"><span>Love #2</span></div>
+        </div>
+        <div class="card" onclick="openModal('iloveyour', 2)">
+          <div class="card-overlay"><span>Love #3</span></div>
+        </div>
+        <div class="card" onclick="openModal('iloveyour', 3)">
+          <div class="card-overlay"><span>Love #4</span></div>
+        </div>
+        <div class="card" onclick="openModal('iloveyour', 4)">
+          <div class="card-overlay"><span>Love #5</span></div>
+        </div>
+        <div class="card" onclick="openModal('iloveyour', 5)">
+          <div class="card-overlay"><span>Love #6</span></div>
+        </div>
+        <div class="card" onclick="openModal('iloveyour', 6)">
+          <div class="card-overlay"><span>Love #7</span></div>
+        </div>
+        <div class="card" onclick="openModal('iloveyour', 7)">
+          <div class="card-overlay"><span>Love #8</span></div>
+        </div>
+        <div class="card" onclick="openModal('iloveyour', 8)">
+          <div class="card-overlay"><span>Love #9</span></div>
+        </div>
+        <div class="card" onclick="openModal('iloveyour', 9)">
+          <div class="card-overlay"><span>Love #10</span></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL POPUP (Hidden by default) -->
+  <div class="dim" id="customModal" onclick="closeModal(event)">
+    <div class="popup" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeModal(null, true)">✕</button>
+      <div class="popup-img-container">
+        <img class="popup-img" id="modalImg" src="" alt="Popup Visual">
+        <div class="popup-img-fade"></div>
+      </div>
+      <div class="popup-content">
+        <h2 class="popup-title" id="modalTitle">Title Placeholder</h2>
+        <p class="popup-message" id="modalMessage">Your romantic text goes here...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
